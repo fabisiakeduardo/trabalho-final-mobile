@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AgendaTarefas.ViewModels"
+             xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="AgendaTarefas.Views.TarefaFormPage"
+             x:DataType="vm:TarefaFormViewModel"
+             Title="{Binding TituloPagina}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Título *" FontAttributes="Bold" />
+                <Entry Text="{Binding TituloTarefa}" Placeholder="Ex.: Estudar para a prova"
+                       MaxLength="120" />
+                <Label Text="{Binding ErroTitulo}" TextColor="#E53935" FontSize="12"
+                       IsVisible="{Binding ErroTitulo, Converter={xct:IsStringNotNullOrEmptyConverter}}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Descrição" FontAttributes="Bold" />
+                <Editor Text="{Binding Descricao}" Placeholder="Detalhes da tarefa (opcional)"
+                        HeightRequest="90" MaxLength="500" />
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Data limite" FontAttributes="Bold" />
+                    <DatePicker Date="{Binding DataLimite}" Format="dd/MM/yyyy" />
+                </VerticalStackLayout>
+                <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                    <CheckBox IsChecked="{Binding Concluida}" VerticalOptions="Center" />
+                    <Label Text="Concluída" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Grid>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Categoria *" FontAttributes="Bold" />
+                <Picker Title="Selecione uma categoria"
+                        ItemsSource="{Binding Categorias}"
+                        ItemDisplayBinding="{Binding Nome}"
+                        SelectedItem="{Binding CategoriaSelecionada}" />
+                <Label Text="{Binding ErroCategoria}" TextColor="#E53935" FontSize="12"
+                       IsVisible="{Binding ErroCategoria, Converter={xct:IsStringNotNullOrEmptyConverter}}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Prioridade *" FontAttributes="Bold" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Prioridades}" Spacing="8">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:OpcaoPrioridade">
+                            <HorizontalStackLayout Spacing="8">
+                                <BoxView Color="{Binding Cor}" WidthRequest="16" HeightRequest="16"
+                                         CornerRadius="8" VerticalOptions="Center" />
+                                <RadioButton GroupName="Prioridade" IsChecked="{Binding Selecionada}"
+                                             Content="{Binding Nome}" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Label Text="{Binding ErroPrioridade}" TextColor="#E53935" FontSize="12"
+                       IsVisible="{Binding ErroPrioridade, Converter={xct:IsStringNotNullOrEmptyConverter}}" />
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,10,0,0">
+                <Button Text="Salvar" Command="{Binding SalvarCommand}" />
+                <Button Grid.Column="1" Text="Cancelar" Command="{Binding CancelarCommand}"
+                        BackgroundColor="#9E9E9E" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="AgendaTarefas.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:AgendaTarefas.Views"
+    Title="Agenda de Tarefas"
+    FlyoutBehavior="Flyout">
+
+    <FlyoutItem Title="Início" Route="inicio">
+        <ShellContent ContentTemplate="{DataTemplate views:DashboardPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Tarefas" Route="tarefas">
+        <ShellContent Title="Todas" ContentTemplate="{DataTemplate views:TarefasTodasPage}" />
+        <ShellContent Title="Pendentes" ContentTemplate="{DataTemplate views:TarefasPendentesPage}" />
+        <ShellContent Title="Concluídas" ContentTemplate="{DataTemplate views:TarefasConcluidasPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Categorias" Route="categorias">
+        <ShellContent ContentTemplate="{DataTemplate views:CategoriasPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Prioridades" Route="prioridades">
+        <ShellContent ContentTemplate="{DataTemplate views:PrioridadesPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Sobre" Route="sobre">
+        <ShellContent ContentTemplate="{DataTemplate views:SobrePage}" />
+    </FlyoutItem>
+
+</Shell>

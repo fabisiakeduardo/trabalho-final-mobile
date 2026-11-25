@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AgendaTarefas.ViewModels"
+             xmlns:m="clr-namespace:AgendaTarefas.Models"
+             x:Class="AgendaTarefas.Views.DashboardPage"
+             x:DataType="vm:DashboardViewModel"
+             Title="Agenda de Tarefas">
+
+    <RefreshView Command="{Binding CarregarCommand}" IsRefreshing="{Binding Ocupado}">
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <HorizontalStackLayout Spacing="14">
+                    <Image Source="checklist.png" WidthRequest="60" HeightRequest="60" />
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="Agenda de Tarefas" FontSize="24" FontAttributes="Bold" />
+                        <Label Text="Resumo das suas atividades" FontSize="14" Opacity="0.7" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+
+                    <Border Stroke="#E0E0E0" StrokeShape="RoundRectangle 14" Padding="16" BackgroundColor="White">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding TotalTarefas}" FontSize="30" FontAttributes="Bold" TextColor="#1E88E5" />
+                            <Label Text="Total de tarefas" FontSize="13" Opacity="0.7" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1" Stroke="#E0E0E0" StrokeShape="RoundRectangle 14" Padding="16" BackgroundColor="White">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Pendentes}" FontSize="30" FontAttributes="Bold" TextColor="#FB8C00" />
+                            <Label Text="Pendentes" FontSize="13" Opacity="0.7" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Stroke="#E0E0E0" StrokeShape="RoundRectangle 14" Padding="16" BackgroundColor="White">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Concluidas}" FontSize="30" FontAttributes="Bold" TextColor="#43A047" />
+                            <Label Text="Concluídas" FontSize="13" Opacity="0.7" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1" Stroke="#E0E0E0" StrokeShape="RoundRectangle 14" Padding="16" BackgroundColor="White">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Atrasadas}" FontSize="30" FontAttributes="Bold" TextColor="#E53935" />
+                            <Label Text="Atrasadas" FontSize="13" Opacity="0.7" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Label Text="Próximas tarefas" FontSize="18" FontAttributes="Bold" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding ProximasTarefas}" Spacing="8">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="m:Tarefa">
+                            <Border Stroke="#E0E0E0" StrokeShape="RoundRectangle 12" Padding="0" BackgroundColor="White">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="12">
+                                    <BoxView Color="{Binding Prioridade.CorObjeto}" WidthRequest="5"
+                                             VerticalOptions="Fill" CornerRadius="3" />
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                        <Label Text="{Binding Titulo}" FontAttributes="Bold" MaxLines="1" />
+                                        <Label Text="{Binding Categoria.Nome}" FontSize="12" Opacity="0.7" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2" Text="{Binding DataLimite, StringFormat='{0:dd/MM/yyyy}'}"
+                                           FontSize="12" VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label IsVisible="{Binding SemProximas}"
+                       Text="Nenhuma tarefa pendente. Aproveite o descanso!"
+                       FontSize="14" Opacity="0.7" HorizontalTextAlignment="Center" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button Text="Nova tarefa" Command="{Binding NovaTarefaCommand}" />
+                    <Button Grid.Column="1" Text="Ver tarefas" Command="{Binding VerTarefasCommand}"
+                            BackgroundColor="#5E35B1" />
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

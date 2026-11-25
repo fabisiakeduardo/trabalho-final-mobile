@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AgendaTarefas.ViewModels"
+             x:Class="AgendaTarefas.Views.SobrePage"
+             x:DataType="vm:SobreViewModel"
+             Title="{Binding TituloPagina}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" HorizontalOptions="Center">
+
+            <Image Source="checklist.png" WidthRequest="120" HeightRequest="120" Margin="0,20,0,0" />
+
+            <Label Text="Agenda de Tarefas" FontSize="26" FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
+
+            <Label Text="{Binding Versao, StringFormat='Versão {0}'}" FontSize="14" Opacity="0.7"
+                   HorizontalTextAlignment="Center" />
+
+            <BoxView HeightRequest="1" Color="#E0E0E0" Margin="0,8" />
+
+            <Label Text="Aplicativo de organização pessoal para cadastro e acompanhamento de tarefas, categorias e prioridades."
+                   FontSize="15" HorizontalTextAlignment="Center" Opacity="0.85" />
+
+            <Label Text="Trabalho Final — Desenvolvimento Mobile" FontSize="13" FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" Opacity="0.7" />
+
+            <Label Text=".NET MAUI · SQLite · MVVM" FontSize="13"
+                   HorizontalTextAlignment="Center" Opacity="0.7" />
+
+            <Button Text="Adicionar dados de exemplo" Command="{Binding AdicionarExemplosCommand}"
+                    Margin="0,16,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,34 @@
+## .NET / Visual Studio
+bin/
+obj/
+out/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+.vs/
+.vscode/
+
+## Builds
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+*.apk
+*.aab
+*.keystore
+*.publishsettings
+
+## .NET
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nupkg
+**/Properties/launchSettings.json
+
+## Outros
+*.log
+.DS_Store
+maui_on_linux*.txt
